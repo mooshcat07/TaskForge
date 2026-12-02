@@ -21,6 +21,9 @@ const chartData = [
 
 export default function OverviewPage() {
   const recentProjects = projects.slice(0, 4)
+  const recentActivities = [...activities]
+    .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
+    .slice(0, 8)
   const upcoming = tasks.filter((task) => !task.completed).slice(0, 5)
   const stats = [
     { label: "Total Projects", value: projects.length, detail: "2 added this month", icon: FolderKanban, positive: true },
@@ -106,14 +109,20 @@ export default function OverviewPage() {
           </CardContent>
         </Card>
         <Card className="gap-4 p-5 shadow-sm">
-          <h2 className="font-semibold">Recent Activity</h2>
+          <div className="flex items-center justify-between">
+            <h2 className="font-semibold">Recent Activity</h2>
+            {activities.length > recentActivities.length && (
+              <Button variant="outline" size="sm" render={<Link href="/dashboard/activity" />} nativeButton={false}>See more</Button>
+            )}
+          </div>
           <div className="space-y-4">
-            {activities.slice(0, 5).map((activity) => {
+            {recentActivities.map((activity) => {
               const actor = users.find((user) => user.id === activity.actorId)!
+              const project = projects.find((item) => item.id === activity.projectId)!
               return (
                 <div key={activity.id} className="flex gap-3">
                   <Avatar className="size-8"><AvatarImage src={actor.avatarUrl} alt={actor.name} /><AvatarFallback>{actor.name[0]}</AvatarFallback></Avatar>
-                  <div className="min-w-0 text-sm"><span className="font-medium">{actor.name}</span>{" "}<span className="text-muted-foreground">{activity.action}</span><p className="mt-1 text-xs text-muted-foreground">{new Date(activity.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p></div>
+                  <div className="min-w-0 text-sm"><span className="font-medium">{actor.name}</span>{" "}<span className="text-muted-foreground">{activity.action}</span><p className="mt-1 text-xs text-muted-foreground">{project.name} · {new Date(activity.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p></div>
                 </div>
               )
             })}

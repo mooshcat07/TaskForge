@@ -49,7 +49,7 @@ export function PricingSection() {
                   render={<Link href="/sign-up" />}
                   nativeButton={false}
                   variant={plan.featured ? "default" : "outline"}
-                  className={`mt-5 h-11 w-full rounded-xl text-[13px] font-semibold ${plan.featured ? "bg-blue-700 text-white hover:bg-blue-800" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`}
+                  className={`mt-5 h-11 w-full rounded-xl text-[13px] font-semibold ${plan.featured ? "bg-black text-white hover:bg-neutral-800" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`}
                 >
                   Get started <ArrowRight className="ml-1 size-3.5" />
                 </Button>

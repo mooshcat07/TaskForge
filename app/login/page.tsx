@@ -1,10 +1,5 @@
-import { LoginForm } from "@/components/login-form"
-import { AuthShell } from "@/components/auth-shell"
+import { redirect } from "next/navigation"
 
 export default function LoginPage() {
-  return (
-    <AuthShell>
-      <LoginForm />
-    </AuthShell>
-  )
+  redirect("/sign-in")
 }

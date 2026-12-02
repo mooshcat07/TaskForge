@@ -129,7 +129,7 @@ function ProductPreview() {
                     </Avatar>
                   ))}
                 </div>
-                <Button size="sm" className="h-8 rounded-lg bg-blue-700 px-2.5 text-[10px] text-white hover:bg-blue-800 sm:px-3 sm:text-xs">
+                <Button size="sm" className="h-8 rounded-lg bg-black px-2.5 text-[10px] text-white hover:bg-neutral-800 sm:px-3 sm:text-xs">
                   <Plus className="size-3.5" /> Add task
                 </Button>
               </div>
@@ -204,7 +204,7 @@ export function HeroSection() {
           <Button
             render={<Link href="/sign-up" />}
             nativeButton={false}
-            className="h-12 w-full rounded-xl bg-blue-700 px-6 text-sm font-semibold text-white shadow-lg shadow-blue-700/20 transition-all hover:-translate-y-0.5 hover:bg-blue-800 sm:w-auto"
+            className="h-12 w-full rounded-xl bg-black px-6 text-sm font-semibold text-white shadow-lg shadow-black/20 transition-all hover:-translate-y-0.5 hover:bg-neutral-800 sm:w-auto"
           >
             Get started — free <ArrowRight className="ml-1 size-4" />
           </Button>
