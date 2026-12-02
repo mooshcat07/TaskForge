@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { Suspense } from "react"
 import { usePathname } from "next/navigation"
@@ -120,7 +121,7 @@ function SecondaryNav() {
   }
 
   return (
-    <aside className="hidden w-[260px] shrink-0 border-r bg-card lg:block">
+    <aside className="sticky top-0 hidden h-svh w-[260px] shrink-0 self-start overflow-y-auto border-r bg-card lg:block">
       <div className="flex h-16 items-center border-b px-5">
         <span className="text-sm font-semibold">{title}</span>
       </div>
@@ -134,9 +135,11 @@ function SecondaryNav() {
           <>
             <div className="mt-6 mb-2 px-3 text-[11px] font-medium text-muted-foreground">Project shortcuts</div>
             {projects.slice(0, 4).map((project) => (
-              <Link key={project.id} href={`/dashboard/projects/${project.id}`} className="mb-1 flex h-8 items-center rounded-md px-3 text-xs text-muted-foreground hover:bg-muted hover:text-foreground">
-                <span className="mr-2 size-2 rounded-full bg-neutral-400" />
-                {project.name}
+              <Link key={project.id} href={`/dashboard/projects/${project.id}`} className="mb-1 flex h-8 min-w-0 items-center gap-2 rounded-md px-3 text-xs text-muted-foreground hover:bg-muted hover:text-foreground">
+                <span className="relative size-6 shrink-0 overflow-hidden rounded border bg-muted">
+                  <Image src={project.imageUrl} alt="" fill sizes="24px" className="object-cover" />
+                </span>
+                <span className="truncate">{project.name}</span>
               </Link>
             ))}
             <Button className="mt-4 w-full text-xs" size="sm"><Plus className="size-3.5" />Create Project</Button>
