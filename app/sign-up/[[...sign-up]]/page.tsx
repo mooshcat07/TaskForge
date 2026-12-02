@@ -1,12 +1,10 @@
-import { SignUp } from "@clerk/nextjs";
-import { Suspense } from "react";
+import { AuthShell } from "@/components/auth-shell"
+import { SignUpForm } from "@/components/sign-up-form"
 
 export default function SignUpPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center">
-      <Suspense>
-        <SignUp />
-      </Suspense>
-    </div>
-  );
+    <AuthShell>
+      <SignUpForm />
+    </AuthShell>
+  )
 }
