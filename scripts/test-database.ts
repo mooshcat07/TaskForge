@@ -12,6 +12,7 @@ async function testDatabase() {
       where: { email: "demo@example.com" },
       update: {},
       create: {
+        authProviderId: "demo-example",
         email: "demo@example.com",
         name: "Demo User",
       },

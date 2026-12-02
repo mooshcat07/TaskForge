@@ -33,8 +33,9 @@ export async function POST(request: NextRequest) {
 
     const user = await prisma.user.create({
       data: {
+        authProviderId: body.authProviderId ?? `mock-${body.email}`,
         email: body.email,
-        name: body.name,
+        name: body.name || body.email.split("@")[0],
       },
     });
     return NextResponse.json(user, { status: 201 });
